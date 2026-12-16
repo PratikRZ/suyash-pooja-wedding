@@ -1,0 +1,78 @@
+name: One-time wedding gallery patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/patch-gallery.yml"
+permissions:
+  contents: write
+jobs:
+  patch-gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add the two approved family photos to the existing gallery
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64
+
+          page = Path("index.html")
+          html = page.read_text(encoding="utf-8")
+          if html.count('class="gallery-slide" data-slide-idx=') != 10:
+              raise SystemExit("Expected exactly 10 original gallery slides; refusing to change the page.")
+
+          zagade = base64.b64encode(Path("assets/zagade-daughters-in-law.webp").read_bytes()).decode("ascii")
+          khode = base64.b64encode(Path("assets/khode-family.webp").read_bytes()).decode("ascii")
+
+          idx = html.index('data-slide-idx="9"')
+          end = html.index("</button></div>", idx) + len("</button></div>")
+          new_slides = (
+              '\n              <div class="gallery-slide" data-slide-idx="10"><button type="button" class="gallery-slide-btn" data-zoom-idx="10" aria-label="View photo 11 full screen"><img class="gallery-photo" src="data:image/webp;base64,' + zagade + '" alt="Daughters-in-law of the Zagade Family"></button></div>'
+              '\n              <div class="gallery-slide" data-slide-idx="11"><button type="button" class="gallery-slide-btn" data-zoom-idx="11" aria-label="View photo 12 full screen"><img class="gallery-photo" src="data:image/webp;base64,' + khode + '" alt="Khode Family"></button></div>'
+          )
+          html = html[:end] + new_slides + html[end:]
+
+          marker = "          }\n        ];\n\n        var slides = track.querySelectorAll('.gallery-slide');"
+          caption_end = html.index(marker, html.index("var galleryCaptions = ["))
+          new_captions = """          },
+                    {
+                      en: 'Daughters-in-law of the Zagade Family',
+                      mr: 'झगडे घरच्या लेकी..'
+                    },
+                    {
+                      en: 'Khode Family',
+                      mr: 'खोडे फॅमिली'
+                    }
+                  ];
+
+                  var slides = track.querySelectorAll('.gallery-slide');"""
+          html = html[:caption_end] + new_captions + html[caption_end + len(marker):]
+
+          html = html.replace("SECTION 6 — WEDDING PHOTO GALLERY (10 ORIGINAL PHOTOS)", "SECTION 6 — WEDDING PHOTO GALLERY (12 ORIGINAL PHOTOS)")
+          html = html.replace('<span class="gallery-counter" id="galleryCounter">1 / 10</span>', '<span class="gallery-counter" id="galleryCounter">1 / 12</span>')
+
+          if html.count('class="gallery-slide" data-slide-idx=') != 12:
+              raise SystemExit("Gallery slide count check failed.")
+          for text in ["झगडे घरच्या लेकी..", "Daughters-in-law of the Zagade Family", "खोडे फॅमिली", "Khode Family"]:
+              if text not in html:
+                  raise SystemExit("Caption validation failed: " + text)
+
+          page.write_text(html, encoding="utf-8")
+          PY
+      - name: Remove temporary upload assets and workflow
+        run: |
+          rm -f assets/zagade-daughters-in-law.webp assets/khode-family.webp
+          rmdir assets 2>/dev/null || true
+          rm -f .github/workflows/patch-gallery.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+      - name: Commit only the approved index.html change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 1
+          git commit -m "Add two family photos to wedding gallery"
+          git push origin HEAD:main
