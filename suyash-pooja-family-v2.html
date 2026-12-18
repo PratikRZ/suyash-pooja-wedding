@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dr. Suyash &amp; Dr. Pooja — Family Names (Marathi &amp; English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #6B1A24;
+      --maroon-deep: #4A0F16;
+      --gold: #D4AF5A;
+      --gold-soft: #E8D299;
+      --ivory: #FFFCF6;
+      --ivory-card: #FFFDF9;
+      --ink: #2E1410;
+      --divider: rgba(212, 175, 90, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Tiro Devanagari Marathi', 'Cormorant Garamond', Georgia, serif;
+      padding: 18px 12px 48px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .page-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .lang-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--ivory-card);
+      color: var(--maroon);
+      font-family: 'Cinzel', 'Tiro Devanagari Marathi', serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--maroon);
+      color: #FFF8E8;
+      border-color: var(--gold);
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: #FFF7E0;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      text-align: center;
+      padding: 14px 18px;
+      box-shadow: 0 8px 20px rgba(107, 26, 36, 0.18);
+    }
+
+    .top-banner h1 {
+      font-family: 'Rozha One', 'Cinzel', Georgia, serif;
+      font-size: clamp(22px, 5.2vw, 30px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+    }
+
+    .fam-box {
+      width: 100%;
+      background: var(--ivory-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(107, 26, 36, 0.06);
+    }
+
+    .fam-box--highlight {
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(107, 26, 36, 0.16);
+    }
+
+    .fam-header {
+      background: var(--maroon);
+      color: #FFF8E6;
+      padding: 9px 14px;
+      text-align: center;
+      font-family: 'Rozha One', 'Cinzel', Georgia, serif;
+      font-size: clamp(17px, 4vw, 20px);
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .fam-body {
+      padding: 14px 16px;
+    }
+
+    .row-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .row-three .name-item {
+      font-size: clamp(13.5px, 3vw, 16px);
+      font-weight: 700;
+      color: var(--maroon-deep);
+      padding: 4px 6px;
+      border-right: 1px solid var(--divider);
+      text-align: center;
+    }
+
+    .row-three .name-item:last-child {
+      border-right: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      column-gap: 24px;
+    }
+
+    .two-col::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: var(--divider);
+      pointer-events: none;
+    }
+
+    .col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .name-item {
+      font-size: clamp(14px, 3.2vw, 16.5px);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .little-stars-strip {
+      background: var(--maroon);
+      color: #FFF8E6;
+      text-align: center;
+      padding: 12px 14px;
+      font-size: clamp(14.5px, 3.4vw, 17.5px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      column-gap: 24px;
+      margin-bottom: 12px;
+    }
+
+    .welcome-grid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: var(--divider);
+      pointer-events: none;
+    }
+
+    .welcome-center-name {
+      text-align: center;
+      font-size: clamp(15.5px, 3.5vw, 18px);
+      font-weight: 700;
+      color: var(--maroon);
+      padding: 8px 10px 12px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .welcome-quote-banner {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: #FFF8E6;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 700;
+      line-height: 1.48;
+      letter-spacing: 0.02em;
+    }
+
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="mr"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: block; }
+
+    @media (max-width: 480px) {
+      .two-col, .welcome-grid { column-gap: 14px; }
+      .fam-body { padding: 12px 10px; }
+      .row-three { gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="lang-bar">
+      <button type="button" class="lang-btn is-active" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <div data-lang="mr">
+      <div class="top-banner"><h1>॥ श्री गणेशाय नमः ॥</h1></div>
+      <div style="display:flex; flex-direction:column; gap:14px; margin-top:14px;">
+        <section class="fam-box">
+          <div class="fam-header">पुण्यस्मरण</div>
+          <div class="fam-body">
+            <div class="row-three">
+              <div class="name-item">कै. नामदेवराव लक्ष्मण झगडे</div>
+              <div class="name-item">कै. गंगूबाई नामदेवराव झगडे</div>
+              <div class="name-item">कै. भाऊशेठ लक्ष्मण झगडे</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">आशीर्वाद</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">कै. विठ्ठल पांडुरंग लोणारे</div>
+                <div class="name-item">श्री. बाबूराव सजन मानकर</div>
+                <div class="name-item">कै. रुक्मिणीबाई बाबूराव मानकर</div>
+                <div class="name-item">श्री. जगन्नाथ पांडुरंग लोणारे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. ज्ञानेश्वर लक्ष्मण लोंढे</div>
+                <div class="name-item">कै. गंगाधर सजन मानकर</div>
+                <div class="name-item">श्री. दत्तात्रय किसन झगडे</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box fam-box--highlight">
+          <div class="fam-header">निमंत्रक</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">श्री. रामदास नामदेवराव झगडे</div>
+                <div class="name-item">श्री. कैलास नामदेवराव झगडे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. शिवा भाऊशेठ झगडे</div>
+                <div class="name-item">श्री. प्रतिक रामदास झगडे</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">संयोजक</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">श्री. हरिभाऊ सखाराम पाचोरे</div>
+                <div class="name-item">श्री. गोपीनाथ हरिभाऊ लोणारे</div>
+                <div class="name-item">श्री. दिलीप बाबूराव मिठे</div>
+                <div class="name-item">श्री. भारतकुमार गंगाधर लोणारे</div>
+                <div class="name-item">श्री. डॉ. राहुल जयप्रकाश गारुडकर</div>
+                <div class="name-item">श्री. चारुदत्त अनिल चंद्रात्रे</div>
+                <div class="name-item">श्री. सुनील नारायण लोणारे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. विकास अशोकराव महात्मे</div>
+                <div class="name-item">श्री. नीलेश कमलाकर क्षीरसागर</div>
+                <div class="name-item">श्री. सनी जगन्नाथ बनकर</div>
+                <div class="name-item">श्री. अमर विजय मिठे</div>
+                <div class="name-item">श्री. मनोज रघुनाथ आंबेकर</div>
+                <div class="name-item">श्री. राहुल रावसाहेब घरटे</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">व्यवस्थापक</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">श्री. राजेश बाबूराव पाटील</div>
+                <div class="name-item">श्री. अविष बाबूराव पाटील</div>
+                <div class="name-item">श्री. हरीश बाबूराव पाटील</div>
+                <div class="name-item">श्री. प्रकाश सोनू पाटील</div>
+                <div class="name-item">श्री. कांतीलाल गुलाब घरटे</div>
+                <div class="name-item">श्री. विजय वामन सोनवणे</div>
+                <div class="name-item">श्री. विशाल विजय सोनवणे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. संतोष नामदेव गोळेसर</div>
+                <div class="name-item">श्री. विजय रंगनाथ लोणारे</div>
+                <div class="name-item">श्री. गणेश शरद लोणारे</div>
+                <div class="name-item">श्री. सागर गंगाधर मानकर</div>
+                <div class="name-item">श्री. गोविंद झिपरू खैरनार</div>
+                <div class="name-item">श्री. हेमंत शरद पंडित</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">कार्यवाहक</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">श्री. बबन पुंडलिक गोळेसर</div>
+                <div class="name-item">श्री. पांडुरंग विठ्ठल पगार</div>
+                <div class="name-item">श्री. नंदकुमार तुकाराम नन्ने</div>
+                <div class="name-item">श्री. सोपान विठ्ठल लोणारे</div>
+                <div class="name-item">श्री. राजेंद्र जगन्नाथ लोणारे</div>
+                <div class="name-item">श्री. गोविंद बारकू जिरे</div>
+                <div class="name-item">श्री. बळवंत तुळशीराम महाजन</div>
+                <div class="name-item">श्री. ज्ञानेश्वर मुरलीधर लोंढे</div>
+                <div class="name-item">श्री. राजेश यादवराव पाटील</div>
+                <div class="name-item">श्री. योगेश यादवराव पाटील</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. पोपट मधुकर गवांदे</div>
+                <div class="name-item">श्री. सुनील वामन नहीरे</div>
+                <div class="name-item">श्री. राजेश मधुकर लोंढे</div>
+                <div class="name-item">श्री. संतोष जगदीश लोंढे</div>
+                <div class="name-item">श्री. विठ्ठल पोपट भाटजीरे</div>
+                <div class="name-item">श्री. विक्रम पांडुरंग झगडे</div>
+                <div class="name-item">श्री. चंद्रकांत त्र्यंबक झगडे</div>
+                <div class="name-item">श्री. मधुकर सखाराम मिठे</div>
+                <div class="name-item">श्री. चंद्रकांत बलक</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">आपले स्नेहाकांक्षी</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">ग.भा. पद्मावती भाऊशेठ झगडे</div>
+                <div class="name-item">ग.भा. अंजिनीबाई अशोकराव झगडे</div>
+                <div class="name-item">ग.भा. कमल जगन्नाथ झगडे</div>
+                <div class="name-item">ग.भा. मनीषा प्रदीप झगडे</div>
+                <div class="name-item">श्री. रामदास नामदेवराव झगडे</div>
+                <div class="name-item">श्री. कैलास नामदेवराव झगडे</div>
+                <div class="name-item">श्री. शिवा भाऊशेठ झगडे</div>
+                <div class="name-item">श्री. निवृत्ती किसन झगडे</div>
+                <div class="name-item">श्री. विष्णू त्र्यंबक झगडे</div>
+                <div class="name-item">श्री. फकीरा त्र्यंबक झगडे</div>
+                <div class="name-item">श्री. प्रतिक रामदास झगडे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. सुरेश अशोकराव झगडे</div>
+                <div class="name-item">श्री. दिलीप दत्तात्रय झगडे</div>
+                <div class="name-item">श्री. प्रवीण निवृत्ती झगडे</div>
+                <div class="name-item">श्री. संदीप अशोकराव झगडे</div>
+                <div class="name-item">श्री. संजय विष्णू झगडे</div>
+                <div class="name-item">श्री. ज्ञानेश्वर विष्णू झगडे</div>
+                <div class="name-item">श्री. गणेश दत्तात्रय झगडे</div>
+                <div class="name-item">श्री. अमोल जगन्नाथ झगडे</div>
+                <div class="name-item">चि. गौरव सुरेश झगडे</div>
+                <div class="name-item">चि. वल्लभ कैलास झगडे</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">आपले स्नेहांकित</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">ग.भा. बबुभाई नामदेवराव झगडे</div>
+                <div class="name-item">सौ. वैशाली रामदास झगडे</div>
+                <div class="name-item">सौ. योगिता कैलास झगडे</div>
+                <div class="name-item">सौ. रमा प्रतिक झगडे</div>
+                <div class="name-item">सौ. शोभा निवृत्ती झगडे</div>
+                <div class="name-item">सौ. शकुंतला विष्णू झगडे</div>
+                <div class="name-item">सौ. पुष्पा फकीरा झगडे</div>
+                <div class="name-item">सौ. ज्योती सुरेश झगडे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">सौ. मनीषा दिलीप झगडे</div>
+                <div class="name-item">सौ. ज्योती प्रवीण झगडे</div>
+                <div class="name-item">सौ. कविता गणेश झगडे</div>
+                <div class="name-item">सौ. कविता संदीप झगडे</div>
+                <div class="name-item">सौ. वैशाली संजय झगडे</div>
+                <div class="name-item">सौ. उज्वला ज्ञानेश्वर झगडे</div>
+                <div class="name-item">सौ. कविता अमोल झगडे</div>
+                <div class="name-item">सौ. नेहा अमित झगडे</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">स्वागतोत्सुक</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">कु. स्वामिनी कैलास झगडे</div>
+                <div class="name-item">सौ. संयोगिता सुनील लोणारे</div>
+                <div class="name-item">सौ. प्रियांका विकास महात्मे</div>
+                <div class="name-item">सौ. सुचिता नीलेश क्षीरसागर</div>
+                <div class="name-item">सौ. आकांक्षा सनी बनकर</div>
+                <div class="name-item">कु. सायली संजय लोंढे</div>
+                <div class="name-item">कु. अनुष्का विकास महात्मे</div>
+                <div class="name-item">कु. आद्या राहुल गारुडकर</div>
+                <div class="name-item">कु. जिताली चारुदत्त चंद्रात्रे</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">श्री. विजय हरिभाऊ पाचोरे</div>
+                <div class="name-item">श्री. अजय हरिभाऊ पाचोरे</div>
+                <div class="name-item">श्री. राहुल गोपीनाथ लोणारे</div>
+                <div class="name-item">श्री. उत्कर्ष भारतकुमार लोणारे</div>
+                <div class="name-item">चि. प्रसाद संजय लोंढे</div>
+                <div class="name-item">चि. सार्थक राधाकिसन गोळेसर</div>
+                <div class="name-item">चि. डॉ. यज्ञेश भारतकुमार लोणारे</div>
+                <div class="name-item">चि. श्रीपाद राधाकिसन गोळेसर</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">किलबिल परिवार</div>
+          <div class="little-stars-strip">
+            माही &bull; अमृता &bull; राजवीर &bull; नित्या &bull; वेदश्री &bull; साई &bull; शिवांश
+          </div>
+        </section>
+
+        <section class="fam-box fam-box--highlight">
+          <div class="fam-header">सप्रेम स्वागत</div>
+          <div class="fam-body">
+            <div class="welcome-grid">
+              <div class="col-list">
+                <div class="name-item">श्री. रामदास नामदेवराव झगडे (वडील)</div>
+                <div class="name-item">श्री. प्रतिक रामदास झगडे (मोठा भाऊ)</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">सौ. वैशाली रामदास झगडे (आई)</div>
+                <div class="name-item">सौ. रमा प्रतिक झगडे (वहिनी)</div>
+              </div>
+            </div>
+            <div class="welcome-center-name">कु. भुवी प्रतिक झगडे</div>
+            <div class="welcome-quote-banner">
+              “आम्ही सर्व आपले मनःपूर्वक स्वागत करतो; आपल्या उपस्थितीने सोहळ्याची शोभा वाढवावी.”
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <div class="top-banner"><h1>|| Shri Ganeshay Namah ||</h1></div>
+      <div style="display:flex; flex-direction:column; gap:14px; margin-top:14px;">
+        <section class="fam-box">
+          <div class="fam-header">In Loving Memory</div>
+          <div class="fam-body">
+            <div class="row-three">
+              <div class="name-item">Kai. Namdevrao Laxman Zagade</div>
+              <div class="name-item">Kai. Gangubai Namdevrao Zagade</div>
+              <div class="name-item">Kai. Bhausheth Laxman Zagade</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">With Blessings</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Kai. Vitthal Pandurang Lonare</div>
+                <div class="name-item">Shri. Baburao Sajan Mankar</div>
+                <div class="name-item">Kai. Rukminibai Baburao Mankar</div>
+                <div class="name-item">Shri. Jagannath Pandurang Lonare</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Dnyaneshwar Laxman Londhe</div>
+                <div class="name-item">Kai. Gangadhar Sajan Mankar</div>
+                <div class="name-item">Shri. Dattatraya Kisan Zagade</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box fam-box--highlight">
+          <div class="fam-header">Warmly Invited By</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Shri. Ramdas Namdevrao Zagade</div>
+                <div class="name-item">Shri. Kailas Namdevrao Zagade</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Shiva Bhausheth Zagade</div>
+                <div class="name-item">Shri. Pratik Ramdas Zagade</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">With Warm Support</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Shri. Haribhau Sakharam Pachore</div>
+                <div class="name-item">Shri. Gopinath Haribhau Lonare</div>
+                <div class="name-item">Shri. Dilip Baburao Mithe</div>
+                <div class="name-item">Shri. Bharatkumar Gangadhar Lonare</div>
+                <div class="name-item">Shri. Dr. Rahul Jayprakash Garudkar</div>
+                <div class="name-item">Shri. Charudatta Anil Chandratre</div>
+                <div class="name-item">Shri. Sunil Narayan Lonare</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Vikas Ashokrao Mahatme</div>
+                <div class="name-item">Shri. Nilesh Kamalakar Kshirsagar</div>
+                <div class="name-item">Shri. Sunny Jagannath Bankar</div>
+                <div class="name-item">Shri. Amar Vijay Mithe</div>
+                <div class="name-item">Shri. Manoj Raghunath Ambekar</div>
+                <div class="name-item">Shri. Rahul Raosaheb Gharte</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">With Love &amp; Care</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Shri. Rajesh Baburao Patil</div>
+                <div class="name-item">Shri. Avish Baburao Patil</div>
+                <div class="name-item">Shri. Harish Baburao Patil</div>
+                <div class="name-item">Shri. Prakash Sonu Patil</div>
+                <div class="name-item">Shri. Kantilal Gulab Gharte</div>
+                <div class="name-item">Shri. Vijay Waman Sonawane</div>
+                <div class="name-item">Shri. Vishal Vijay Sonawane</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Santosh Namdev Golesar</div>
+                <div class="name-item">Shri. Vijay Rangnath Lonare</div>
+                <div class="name-item">Shri. Ganesh Sharad Lonare</div>
+                <div class="name-item">Shri. Sagar Gangadhar Mankar</div>
+                <div class="name-item">Shri. Govind Zhipru Khairnar</div>
+                <div class="name-item">Shri. Hemant Sharad Pandit</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">Our Family Pillars</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Shri. Baban Pundlik Golesar</div>
+                <div class="name-item">Shri. Pandurang Vitthal Pagar</div>
+                <div class="name-item">Shri. Nandkumar Tukaram Nanne</div>
+                <div class="name-item">Shri. Sopan Vitthal Lonare</div>
+                <div class="name-item">Shri. Rajendra Jagannath Lonare</div>
+                <div class="name-item">Shri. Govind Barku Jire</div>
+                <div class="name-item">Shri. Balwant Tulshiram Mahajan</div>
+                <div class="name-item">Shri. Dnyaneshwar Murlidhar Londhe</div>
+                <div class="name-item">Shri. Rajesh Yadavrao Patil</div>
+                <div class="name-item">Shri. Yogesh Yadavrao Patil</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Popat Madhukar Gavande</div>
+                <div class="name-item">Shri. Sunil Waman Nahire</div>
+                <div class="name-item">Shri. Rajesh Madhukar Londhe</div>
+                <div class="name-item">Shri. Santosh Jagdish Londhe</div>
+                <div class="name-item">Shri. Vitthal Popat Bhatjire</div>
+                <div class="name-item">Shri. Vikram Pandurang Zagade</div>
+                <div class="name-item">Shri. Chandrakant Tryambak Zagade</div>
+                <div class="name-item">Shri. Madhukar Sakharam Mithe</div>
+                <div class="name-item">Shri. Chandrakant Balak</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">With Love &amp; Regards</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">G.Bha. Padmavati Bhausheth Zagade</div>
+                <div class="name-item">G.Bha. Anjinibai Ashokrao Zagade</div>
+                <div class="name-item">G.Bha. Kamal Jagannath Zagade</div>
+                <div class="name-item">G.Bha. Manisha Pradeep Zagade</div>
+                <div class="name-item">Shri. Ramdas Namdevrao Zagade</div>
+                <div class="name-item">Shri. Kailas Namdevrao Zagade</div>
+                <div class="name-item">Shri. Shiva Bhausheth Zagade</div>
+                <div class="name-item">Shri. Nivrutti Kisan Zagade</div>
+                <div class="name-item">Shri. Vishnu Tryambak Zagade</div>
+                <div class="name-item">Shri. Fakira Tryambak Zagade</div>
+                <div class="name-item">Shri. Pratik Ramdas Zagade</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Suresh Ashokrao Zagade</div>
+                <div class="name-item">Shri. Dilip Dattatraya Zagade</div>
+                <div class="name-item">Shri. Pravin Nivrutti Zagade</div>
+                <div class="name-item">Shri. Sandeep Ashokrao Zagade</div>
+                <div class="name-item">Shri. Sanjay Vishnu Zagade</div>
+                <div class="name-item">Shri. Dnyaneshwar Vishnu Zagade</div>
+                <div class="name-item">Shri. Ganesh Dattatraya Zagade</div>
+                <div class="name-item">Shri. Amol Jagannath Zagade</div>
+                <div class="name-item">Chi. Gaurav Suresh Zagade</div>
+                <div class="name-item">Chi. Vallabh Kailas Zagade</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">Affectionately Yours</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">G.Bha. Babubhai Namdevrao Zagade</div>
+                <div class="name-item">Sau. Vaishali Ramdas Zagade</div>
+                <div class="name-item">Sau. Yogita Kailas Zagade</div>
+                <div class="name-item">Sau. Rama Pratik Zagade</div>
+                <div class="name-item">Sau. Shobha Nivrutti Zagade</div>
+                <div class="name-item">Sau. Shakuntala Vishnu Zagade</div>
+                <div class="name-item">Sau. Pushpa Fakira Zagade</div>
+                <div class="name-item">Sau. Jyoti Suresh Zagade</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Sau. Manisha Dilip Zagade</div>
+                <div class="name-item">Sau. Jyoti Pravin Zagade</div>
+                <div class="name-item">Sau. Kavita Ganesh Zagade</div>
+                <div class="name-item">Sau. Kavita Sandeep Zagade</div>
+                <div class="name-item">Sau. Vaishali Sanjay Zagade</div>
+                <div class="name-item">Sau. Ujwala Dnyaneshwar Zagade</div>
+                <div class="name-item">Sau. Kavita Amol Zagade</div>
+                <div class="name-item">Sau. Neha Amit Zagade</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">Eager to Welcome You</div>
+          <div class="fam-body">
+            <div class="two-col">
+              <div class="col-list">
+                <div class="name-item">Ku. Swamini Kailas Zagade</div>
+                <div class="name-item">Sau. Sanyogita Sunil Lonare</div>
+                <div class="name-item">Sau. Priyanka Vikas Mahatme</div>
+                <div class="name-item">Sau. Suchita Nilesh Kshirsagar</div>
+                <div class="name-item">Sau. Akanksha Sunny Bankar</div>
+                <div class="name-item">Ku. Sayali Sanjay Londhe</div>
+                <div class="name-item">Ku. Anushka Vikas Mahatme</div>
+                <div class="name-item">Ku. Aadya Rahul Garudkar</div>
+                <div class="name-item">Ku. Jitali Charudatta Chandratre</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Shri. Vijay Haribhau Pachore</div>
+                <div class="name-item">Shri. Ajay Haribhau Pachore</div>
+                <div class="name-item">Shri. Rahul Gopinath Lonare</div>
+                <div class="name-item">Shri. Utkarsh Bharatkumar Lonare</div>
+                <div class="name-item">Chi. Prasad Sanjay Londhe</div>
+                <div class="name-item">Chi. Sarthak Radhakisan Golesar</div>
+                <div class="name-item">Chi. Dr. Yagnesh Bharatkumar Lonare</div>
+                <div class="name-item">Chi. Shripad Radhakisan Golesar</div>
+                <div class="name-item">&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fam-box">
+          <div class="fam-header">Little Stars</div>
+          <div class="little-stars-strip">
+            Mahi &bull; Amruta &bull; Rajveer &bull; Nitya &bull; Vedshree &bull; Sai &bull; Shivansh
+          </div>
+        </section>
+
+        <section class="fam-box fam-box--highlight">
+          <div class="fam-header">Warm Welcome</div>
+          <div class="fam-body">
+            <div class="welcome-grid">
+              <div class="col-list">
+                <div class="name-item">Shri. Ramdas Namdevrao Zagade (Father)</div>
+                <div class="name-item">Shri. Pratik Ramdas Zagade (Elder Brother)</div>
+              </div>
+              <div class="col-list">
+                <div class="name-item">Sau. Vaishali Ramdas Zagade (Mother)</div>
+                <div class="name-item">Sau. Rama Pratik Zagade (Vahini)</div>
+              </div>
+            </div>
+            <div class="welcome-center-name">Ku. Bhuvi Pratik Zagade</div>
+            <div class="welcome-quote-banner">
+              “We warmly welcome you all; please grace the celebration with your auspicious presence.”
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('lang', lang);
+      document.getElementById('btn-mr').classList.toggle('is-active', lang === 'mr');
+      document.getElementById('btn-en').classList.toggle('is-active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
