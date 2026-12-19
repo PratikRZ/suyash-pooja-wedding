@@ -12,7 +12,7 @@
   var nativeFetch = window.fetch.bind(window);
   var localKey = 'sp_wedding_wishes_v1';
   var queueKey = 'sp_wedding_wishes_pending_v1';
-  var dbRoot = String(window.FIREBASE_DB_URL || '').replace(/\\/$/, '');
+  function dbRoot() { return String(window.FIREBASE_DB_URL || '').replace(/\\/$/, ''); }
 
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
@@ -53,7 +53,7 @@
     return encodeURIComponent(String(w.id || ('w_' + Date.now())).replace(/[.#$\\[\\]\\/]/g, '_'));
   }
   function putWish(w) {
-    return nativeFetch(dbRoot + '/wishes/' + stableKey(w) + '.json', {
+    return nativeFetch(dbRoot() + '/wishes/' + stableKey(w) + '.json', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(w)
@@ -63,7 +63,7 @@
     write(queueKey, read(queueKey).filter(function (w) { return String(w.id) !== String(id); }));
   }
   function retryQueue() {
-    if (!dbRoot || !navigator.onLine) return;
+    if (!dbRoot() || !navigator.onLine) return;
     var pending = read(queueKey);
     pending.forEach(function (w) {
       putWish(w).then(function (r) {
@@ -79,7 +79,7 @@
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
 
-    if (dbRoot && recordUrl(url) && method === 'POST') {
+    if (dbRoot() && recordUrl(url) && method === 'POST') {
       var rawBody = init && init.body;
       var wish;
       try { wish = JSON.parse(rawBody); } catch (e) {}
